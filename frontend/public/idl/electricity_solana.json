@@ -1,0 +1,431 @@
+{
+  "address": "DTyaHsxSB9ystKLZKM85viXCk94fHTh7UXvamMjrcsa4",
+  "metadata": {
+    "name": "electricity_solana",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "buy_voucher",
+      "discriminator": [
+        199,
+        50,
+        71,
+        239,
+        102,
+        17,
+        24,
+        39
+      ],
+      "accounts": [
+        {
+          "name": "voucher",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  111,
+                  117,
+                  99,
+                  104,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "voucher.voucher_index",
+                "account": "PowerVoucher"
+              }
+            ]
+          }
+        },
+        {
+          "name": "config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "issuer",
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "check_voucher_status",
+      "discriminator": [
+        195,
+        68,
+        13,
+        51,
+        145,
+        86,
+        169,
+        251
+      ],
+      "accounts": [
+        {
+          "name": "voucher",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  111,
+                  117,
+                  99,
+                  104,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "voucher.voucher_index",
+                "account": "PowerVoucher"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [],
+      "returns": "bool"
+    },
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "issue_voucher",
+      "discriminator": [
+        231,
+        243,
+        245,
+        223,
+        76,
+        249,
+        243,
+        35
+      ],
+      "accounts": [
+        {
+          "name": "voucher",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  111,
+                  117,
+                  99,
+                  104,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "arg",
+                "path": "voucher_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  110,
+                  102,
+                  105,
+                  103
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "issuer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "voucher_index",
+          "type": "u64"
+        },
+        {
+          "name": "tx_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Config",
+      "discriminator": [
+        155,
+        12,
+        170,
+        224,
+        30,
+        250,
+        204,
+        130
+      ]
+    },
+    {
+      "name": "PowerVoucher",
+      "discriminator": [
+        88,
+        27,
+        157,
+        50,
+        36,
+        185,
+        184,
+        69
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "VoucherIssued",
+      "discriminator": [
+        192,
+        151,
+        165,
+        74,
+        168,
+        189,
+        156,
+        85
+      ]
+    },
+    {
+      "name": "VoucherPurchased",
+      "discriminator": [
+        129,
+        146,
+        203,
+        240,
+        252,
+        219,
+        2,
+        222
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "VoucherIndexMismatch",
+      "msg": "Voucher index does not match config voucher count"
+    },
+    {
+      "code": 6001,
+      "name": "VoucherAlreadySold",
+      "msg": "Voucher is already sold"
+    },
+    {
+      "code": 6002,
+      "name": "CannotBuyOwnVoucher",
+      "msg": "Cannot buy your own voucher"
+    }
+  ],
+  "types": [
+    {
+      "name": "Config",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "voucher_count",
+            "type": "u64"
+          },
+          {
+            "name": "price_per_kwh_lamports",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PowerVoucher",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "issuer",
+            "type": "pubkey"
+          },
+          {
+            "name": "is_sold",
+            "type": "bool"
+          },
+          {
+            "name": "tx_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "voucher_index",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VoucherIssued",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "voucher",
+            "type": "pubkey"
+          },
+          {
+            "name": "issuer",
+            "type": "pubkey"
+          },
+          {
+            "name": "voucher_index",
+            "type": "u64"
+          },
+          {
+            "name": "tx_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "VoucherPurchased",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "voucher",
+            "type": "pubkey"
+          },
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "issuer",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ]
+}
